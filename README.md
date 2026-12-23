@@ -1,40 +1,56 @@
-# Best chores app for family with ADHD: Why Dopami is the dedicated alternative to Todoist
+# Todoist for household chores, and DopaHome as an alternative
 
-Many people with **ADHD** turn to general tools like Todoist to manage their lives, only to find themselves overwhelmed by the "blank page" problem. While Todoist is a powerful general tool, it often lacks the specific structure needed to overcome executive dysfunction in a household setting.
+Todoist is a flexible task manager. For chores, that flexibility means a blank project and a lot of decisions. This repository gives you a chore project ready to import, then an honest comparison with DopaHome, the chore app we are building.
 
-**Dopami** was built to be a specialized **chores and allowance app** (and rewards system) that handles the mental heavy lifting that general tools leave to the user.
+- [todoist-chores.csv](todoist-chores.csv): 18 small chores in four sections, ready to import
+- [chores.csv](chores.csv) and [make_todoist_csv.py](make_todoist_csv.py): change the list, then rebuild the import file
+- Full comparison: [DopaHome vs Todoist](https://www.do-pami.com/dopami-vs-todoist)
 
-## Why Dopami is the best chores app for family use vs. Todoist
+## Import the chores into Todoist
 
-The fundamental difference lies in the "Starting Friction." Todoist assumes you can plan and initiate; Dopami assumes you need a push to get moving.
+1. Download [todoist-chores.csv](todoist-chores.csv).
+2. In Todoist on the web, create a **new, empty project**. An import cannot be undone, but a project can be deleted.
+3. Open the three-dot menu, then **Import & export**, then **Import from CSV**.
+4. Choose the file.
 
-| Feature | Todoist | **Dopami** |
-| :--- | :--- | :--- |
-| **Task Entry** | Manual typing for every chore | **Auto-generated missions** by room |
-| **Organization** | Projects and Labels | **Room-based structure** (Kitchen, Bath, etc.) |
-| **ADHD Support** | Basic reminders | **Energy & Duration filters** |
-| **Motivation** | Karma points (Abstract) | **Gamified XP, Trophies & Rewards** |
-| **Family Setup** | Shared projects (Complex) | **Shared household visibility** (Built-in) |
+You get one section per room, repeating dates, and an energy label on each chore: `@low`, `@medium` or `@high`. The format follows [Todoist's own CSV guide](https://www.todoist.com/help/articles/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN).
 
-## Breaking the Cycle of Executive Dysfunction
+### Make it yours
 
-### 1. No More "Planning Paralysis"
-With generic apps, you have to decide what to clean and how to list it. In **Dopami**, you simply tell the app which rooms you have. The system **automatically generates the missions** based on your equipment. You stop planning and start doing.
+```sh
+python make_todoist_csv.py --energy low
+python make_todoist_csv.py --rooms kitchen "living room"
+```
 
-### 2. Matching Tasks to Your Energy
-One of the biggest hurdles with **ADHD** is having a list of 20 things and zero energy to do them. Dopami allows you to filter missions by **energy level and time** (e.g., "I only have 5 minutes"). It suggests exactly what you can handle right now.
+Python 3.9 or later, no dependencies.
 
-### 3. A System the Whole Family Actually Uses
-Traditional chore charts often fail because they lack immediate feedback. Dopami turns every household responsibility into a mission with **XP rewards and visible impact ratings**. Whether it's for kids (as a **chores and allowance app**) or roommates, the progress is clear and rewarding.
+### Tips if you have ADHD
 
-## Deep Dive Comparison
-For a full breakdown of why a dedicated household system beats a general list manager, read our expert guide: [Dopami vs Todoist: The ADHD Perspective](https://do-pami.com/dopami-vs-todoist.html).
+- **Import the low-energy chores only** at first, because many chores can be due from day one. Add more when the list feels boring, not before.
+- **Filter by energy.** The query `(today | overdue) & @low` shows what you can do on a bad day.
+- **Overdue is not a debt.** Reschedule everything to today, do one, and move on.
+- **Edit the rhythm.** The numbers in `chores.csv` are starting points, not standards of cleanliness.
 
-## Join the Beta
-We are opening the first wave of public beta testing on **April 15, 2026**. If you are looking for the **best chores app for family** management that truly understands the **ADHD** brain, reserve your spot today.
+## Todoist or DopaHome?
 
-*   **Official Website:** [https://do-pami.com/](https://do-pami.com/)
-*   **Availability:** iOS (TestFlight) and Android (Google Play).
+| | Todoist | DopaHome |
+| --- | --- | --- |
+| Built for | Work, projects and life admin | Household chores, room by room |
+| Setup | You design the system, or import one as above | Starts from your rooms |
+| Choosing what to do | Lists, labels, priorities and filters | Suggests one mission for your energy, time and room |
+| Rewards | Task completion and productivity tracking | XP, levels and trophies for home progress |
+| Availability | Available now | **Closed beta**, no public download |
 
----
-*This repository is part of a specialized content network focused on **ADHD** productivity and finding the **best chores app for family** households.*
+**Choose Todoist** if chores are a small part of a bigger system, you like building your own workflow, or you need something today.
+
+**Consider DopaHome** if chores are the recurring problem, you share a home, and another list is one more thing to avoid.
+
+## Status of DopaHome
+
+DopaHome is in closed beta and is not on the App Store or Google Play. Testers are picked from a short application on [our free Discord](https://www.do-pami.com/community/). In the meantime, the [room chore generator](https://www.do-pami.com/room-chore-generator) works in your browser without an account.
+
+## About
+
+Written by the [Dopami](https://www.do-pami.com/) team. We make DopaHome, so we are not neutral. This project is not affiliated with Todoist or Doist. If something here is out of date or unfair to Todoist, open an issue.
+
+See also: [Habitica for household chores](https://github.com/do-pami/dopami-alternative-habitica) and [ADHD cleaning checklists](https://github.com/do-pami/adhd-cleaning-checklists).
